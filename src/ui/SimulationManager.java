@@ -1,5 +1,8 @@
 package ui;
 
+import engine.Simulation;
+import engine.WorldMap;
+
 /// Class for Simulation run
 public class SimulationManager {
     private Simulation simulation;
