@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.GridPane?>
+
+<BorderPane
+        xmlns="http://javafx.com/javafx"
+        xmlns:fx="http://javafx.com/fxml"
+        fx:controller="ui.SimulationController">
+
+    <!-- Top bar -->
+    <top>
+        <BorderPane>
+            <left>
+                <Button text="Pause" onAction="#onPause"/>
+            </left>
+            <right>
+                <Button text="Return" onAction="#onReturn"/>
+            </right>
+        </BorderPane>
+    </top>
+
+    <!-- Simulation grid -->
+    <center>
+        <GridPane fx:id="grid"/>
+    </center>
+
+</BorderPane>
