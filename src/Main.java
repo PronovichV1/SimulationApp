@@ -3,6 +3,7 @@ import javafx.fxml.FXMLLoader;
 import javafx.scene.Scene;
 import javafx.stage.Stage;
 import model.Herbivore;
+import model.WorldMap;
 import ui.SceneManager;
 
 
@@ -18,6 +19,7 @@ public class Main extends Application {
 
 
     public static void main(String[] args) {
-        Herbivore herbivore = new Herbivore(3,11);
+        WorldMap worldMap = new WorldMap(12,12);
+        WorldMap.getInstance().getCell(11);
     }
 }

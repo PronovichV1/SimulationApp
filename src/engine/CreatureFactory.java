@@ -1,4 +1,9 @@
 package engine;
 
-public class CreatureFactory  {
+import model.Creature;
+
+public class CreatureFactory {
+    public Creature create(String creature){
+        return null;
+    }
 }
