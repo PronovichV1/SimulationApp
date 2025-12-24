@@ -1,4 +1,5 @@
 package model;
 
-public class Rock {
+public class Rock extends Entity{
+
 }

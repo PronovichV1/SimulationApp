@@ -1,4 +1,6 @@
 package model;
 
-public class Grass{
+public class Grass extends Entity{
+
+    public void getCurrentPosition(int position){}
 }
