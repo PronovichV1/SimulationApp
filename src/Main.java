@@ -19,6 +19,8 @@ public class Main extends Application {
 
 
     public static void main(String[] args) {
-        launch();
+        ///launch();
+        WorldMap worldMap = new WorldMap(10,10);
+        worldMap.getWorldMap().entrySet().stream().forEach(System.out::println);
     }
 }

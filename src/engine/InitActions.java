@@ -10,6 +10,12 @@ public class InitActions {
     }
 
 
-    public void addAllObjectsTo(WorldMap worldMap){}
+    public void addAllObjectsTo(WorldMap worldMap){
+        /// Add random bath of qty
+
+        /// grass
+        /// tree
+        /// rock
+    }
     public void addAllCreatureTo(WorldMap worldMap){}
 }
