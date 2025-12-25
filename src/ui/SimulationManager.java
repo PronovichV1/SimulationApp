@@ -19,13 +19,13 @@ public class SimulationManager {
 
     public void pause(){
         if(simulation != null) {
-            simulation.getPause();
+            simulation.pause();
         }
     }
 
     public void stop() {
         if (simulation != null){
-            simulation.stop();
+            simulation.exit();
         }
     }
 
