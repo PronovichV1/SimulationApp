@@ -3,7 +3,9 @@ package engine;
 import model.WorldMap;
 import ui.SimulationManager;
 
-public class Simulation {
+import static java.lang.Thread.sleep;
+
+public class Simulation implements Runnable{
 
     private final WorldMap worldMap;
     private final int creatureSpeed;
@@ -20,6 +22,7 @@ public class Simulation {
     private final SimulationManager simulationManager;
 
     private int roundCount;
+    private volatile boolean running = true;
 
     Simulation(SimulationBuilder builder) {
         this.worldMap = builder.worldMap;
@@ -35,6 +38,7 @@ public class Simulation {
         actions = new Actions(this);
         simulationManager = new SimulationManager();
         roundCount = 0;
+
     }
 
 
@@ -81,8 +85,13 @@ public class Simulation {
         return hitPoints;
     }
 
+    @Override
     public void run(){
-
+        actions.initAllObjectsAndEntity(worldMap);
+        while (running){
+            actions.turnActionOnAllCreatures(worldMap);
+            sleep();
+        }
     }
     public void pause(){
 
@@ -91,6 +100,13 @@ public class Simulation {
 
     }
 
+    public void sleep(){
+        try{
+            Thread.sleep(500);
+        }catch (InterruptedException e){
+            Thread.currentThread().interrupt();
+        }
+    }
 
 
 }

@@ -9,11 +9,14 @@ public class SimulationManager {
     private Simulation simulation;
     private Thread thread;
 
+    private final int mapWidth = 25;
+    private final int mapHeight = 25;
+
     /// make rule for simulation
     public void start() {
         if(thread == null || !thread.isAlive()){
            simulation = new SimulationBuilder()
-                    .worldMap(WorldMap.getInstance())
+                    .worldMap(new WorldMap(mapWidth,mapHeight))
                     .creatureSpeed(2)
                     .hitPoints(100)
                     .attackPower(20)
@@ -24,7 +27,7 @@ public class SimulationManager {
                     .treeSpawnQty(40)
                     .grassSpawnQty(200)
                     .build();
-           thread = new Thread((Runnable) simulation);
+           thread = new Thread(simulation);
            thread.start();
         }
     }
@@ -42,7 +45,14 @@ public class SimulationManager {
     }
 
     public WorldMap getWorldMap(){
-        return simulation.getWorldMap();
+        return simulation == null ? null : simulation.getWorldMap();
     }
 
+    public int getMapWidth() {
+        return mapWidth;
+    }
+
+    public int getMapHeight() {
+        return mapHeight;
+    }
 }

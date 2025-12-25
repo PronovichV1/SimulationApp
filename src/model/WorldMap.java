@@ -3,7 +3,6 @@ package model;
 import java.util.HashMap;
 
 public class WorldMap {
-    private static WorldMap instance;
 
     private HashMap<Integer,Entity> worldMap;
     private int width;
@@ -16,12 +15,17 @@ public class WorldMap {
         worldMap = new HashMap<>();
     }
 
-    public static WorldMap getInstance() {
-        return instance;
-    }
 
 
     public Entity getCell(int cell){
         return worldMap.get(cell);
+    }
+
+    public int getWidth() {
+        return width;
+    }
+
+    public int getHeigh() {
+        return heigh;
     }
 }
