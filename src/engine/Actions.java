@@ -14,6 +14,8 @@ public class Actions {
         turnActions = new TurnActions(simulation);
     }
 
-    public void initAllObjectsAndEntity(WorldMap worldMap){}
+    public void initAllObjectsAndEntity(WorldMap worldMap){
+        initActions.addAllObjectsTo(worldMap);
+    }
     public void turnActionOnAllCreatures(WorldMap worldMap){}
 }
