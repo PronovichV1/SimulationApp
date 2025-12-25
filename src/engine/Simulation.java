@@ -32,7 +32,7 @@ public class Simulation {
         this.rockSpawnQty = builder.rockSpawnQty;
         this.treeSpawnQty = builder.treeSpawnQty;
         this.grassSpawnQty = builder.grassSpawnQty;
-        actions = new Actions();
+        actions = new Actions(this);
         simulationManager = new SimulationManager();
         roundCount = 0;
     }

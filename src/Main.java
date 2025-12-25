@@ -19,7 +19,6 @@ public class Main extends Application {
 
 
     public static void main(String[] args) {
-        WorldMap worldMap = new WorldMap(12,12);
-        WorldMap.getInstance().getCell(11);
+        launch();
     }
 }
