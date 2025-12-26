@@ -26,15 +26,15 @@ public class Main extends Application {
 
         Simulation simulation = new SimulationBuilder()
                 .worldMap(new WorldMap(10,10))
-                .creatureSpeed(2)
-                .hitPoints(100)
-                .attackPower(20)
+                .creatureSpeed(1)
+                .hitPoints(10)
+                .attackPower(2)
                 .attackRange(1)
-                .herbivoreSpawnQty(10)
-                .predatorSpawnQty(5)
-                .rockSpawnQty(15)
-                .treeSpawnQty(22)
-                .grassSpawnQty(55)
+                .herbivoreSpawnQty(6)
+                .predatorSpawnQty(2)
+                .rockSpawnQty(10)
+                .treeSpawnQty(5)
+                .grassSpawnQty(10)
                 .build();
         Actions actions = new Actions(simulation);
         actions.initAllObjectsAndEntity(simulation.getWorldMap());

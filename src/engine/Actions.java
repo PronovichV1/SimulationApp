@@ -16,6 +16,7 @@ public class Actions {
 
     public void initAllObjectsAndEntity(WorldMap worldMap){
         initActions.addAllObjectsTo(worldMap);
+        initActions.addAllCreatureTo(worldMap);
     }
     public void turnActionOnAllCreatures(WorldMap worldMap){}
 }

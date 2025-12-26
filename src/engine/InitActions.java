@@ -1,9 +1,6 @@
 package engine;
 
-import model.Grass;
-import model.Rock;
-import model.Tree;
-import model.WorldMap;
+import model.*;
 import utils.Utils;
 
 import java.util.HashSet;
@@ -14,11 +11,16 @@ public class InitActions {
     private int grassSpawnQty;
     private int rockSpawnQty;
     private int treesSpawnQty;
+    private int herbivoreSpawnQty;
+    private int predatorSpawnQty;
+
     public InitActions(Simulation simulation) {
         this.simulation = simulation;
         grassSpawnQty = simulation.getGrassSpawnQty();
         rockSpawnQty = simulation.getRockSpawnQty();
         treesSpawnQty = simulation.getTreeSpawnQty();
+        herbivoreSpawnQty = simulation.getHerbivoreSpawnQty();
+        predatorSpawnQty = simulation.getPredatorSpawnQty();
     }
     public void addAllObjectsTo(WorldMap worldMap) {
         /// Add random bath of qty
@@ -42,5 +44,24 @@ public class InitActions {
         List<Integer> indexesForRock = Utils.getRandomListOfIndexesForEntities(worldMap.getWorldMap(),rockSpawnQty);
         indexesForRock.stream().forEach(e -> worldMap.setEntity(e, new Rock()));
     }
-    public void addAllCreatureTo(WorldMap worldMap){}
+
+    public void addAllCreatureTo(WorldMap worldMap){
+        addHerbivoreToMap(worldMap, herbivoreSpawnQty);
+        addPredatorToMap(worldMap, predatorSpawnQty);
+    }
+
+    private void addPredatorToMap(WorldMap worldMap, int  predatorSpawnQty) {
+        CreatureFactory creatureFactory = new CreatureFactory();
+        List<Integer> indexesForPredator = Utils.getRandomListOfIndexesForEntities(worldMap.getWorldMap(),predatorSpawnQty);
+        indexesForPredator.stream().forEach(e -> worldMap.setEntity(e, creatureFactory.createPredator(simulation))); /// need to add CreatureFactory
+    }
+
+    private void addHerbivoreToMap(WorldMap worldMap, int  herbivoreSpawnQty) {
+        CreatureFactory creatureFactory = new CreatureFactory();
+        List<Integer> indexesForPredator = Utils.getRandomListOfIndexesForEntities(worldMap.getWorldMap(),herbivoreSpawnQty);
+        indexesForPredator.stream().forEach(e -> worldMap.setEntity(e, creatureFactory.createHerbivore(simulation))); /// need to add CreatureFactory
+    }
+
+
+
 }

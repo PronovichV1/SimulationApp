@@ -5,50 +5,55 @@ import behavioral.EatStrategy;
 import behavioral.MoveStrategy;
 import model.Creature;
 
-public class CreatureBuilder{
-    private String name;
-    private int speed;
-    private int hitPoints;
-    private int attackPower;
-    private int attackRange;
-    private MoveStrategy moveStrategy;
-    private AttackStrategy attackStrategy;
-    private EatStrategy eatStrategy;
+public abstract class CreatureBuilder{
 
-    public CreatureBuilder name(String name){
-        return null;
-    }
+    protected int speed;
+    protected int hitPoints;
+    protected int attackPower;
+    protected int attackRange;
+    protected MoveStrategy moveStrategy;
+    protected AttackStrategy attackStrategy;
+    protected EatStrategy eatStrategy;
+
 
     public CreatureBuilder speed(int speed){
-        return null;
+        this.speed = speed;
+        return this;
+
     }
 
     public CreatureBuilder hitPoints(int hitPoints){
-        return null;
+        this.hitPoints = hitPoints;
+        return this;
     }
 
     public CreatureBuilder attackPower(int attackPower){
-        return null;
+        this.attackPower = attackPower;
+        return this;
+
     }
 
     public CreatureBuilder attackRange(int attackRange){
-        return null;
+        this.attackRange = attackRange;
+        return this;
     }
 
-    public CreatureBuilder moveStrategy(MoveStrategy moveStrategy){return null;}
+    public CreatureBuilder moveStrategy(MoveStrategy moveStrategy){
+        this.moveStrategy = moveStrategy;
+        return this;
+    }
 
     public CreatureBuilder attackStrategy(AttackStrategy attackStrategy){
-        return null;
+        this.attackStrategy = attackStrategy;
+        return this;
+
     }
 
     public CreatureBuilder eatStrategy(EatStrategy eatStrategy){
-        return null;
+        this.eatStrategy = eatStrategy;
+        return this;
+
     }
 
-    public Creature build(){
-        return null;
-    }
-
-
-
+    public abstract Creature build();
 }
