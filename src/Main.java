@@ -1,3 +1,4 @@
+import behavioral.BfsSearchingStrategy;
 import engine.Actions;
 import engine.Simulation;
 import engine.SimulationBuilder;
@@ -5,6 +6,7 @@ import javafx.application.Application;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Scene;
 import javafx.stage.Stage;
+import model.Grass;
 import model.Herbivore;
 import model.WorldMap;
 import ui.SceneManager;
@@ -39,5 +41,6 @@ public class Main extends Application {
         Actions actions = new Actions(simulation);
         actions.initAllObjectsAndEntity(simulation.getWorldMap());
         simulation.getWorldMap().getWorldMap().entrySet().stream().forEach(System.out::println);
+
     }
 }

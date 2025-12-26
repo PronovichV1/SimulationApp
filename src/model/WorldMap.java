@@ -30,6 +30,8 @@ public class WorldMap {
         return worldMap.get(cell);
     }
 
+
+
     public void setEntity(int cell, Entity entity){
         worldMap.put(cell, entity);
     }
