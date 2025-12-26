@@ -1,23 +1,23 @@
 package model;
 
-import java.util.HashMap;
+import java.util.*;
 
 public class WorldMap {
 
     private HashMap<Integer,Entity> worldMap;
     private int width;
-    private int heigh;
+    private int height;
 
 
     public WorldMap(int width, int heigh){
         this.width = width;
-        this.heigh = heigh;
+        this.height = heigh;
         worldMap = new HashMap<>();
         initTheMap();
     }
 
     private void initTheMap(){
-        for (int i = 1; i <= width*heigh; i++){
+        for (int i = 0; i < width * height; i++){
             worldMap.put(i, null);
         }
     }
@@ -38,7 +38,26 @@ public class WorldMap {
         return width;
     }
 
-    public int getHeigh() {
-        return heigh;
+    public int getHeight() {
+        return height;
+    }
+
+    public List<Integer> getNeighbors(int startCell) {
+        ArrayList<Integer> result = new ArrayList<>();
+        int row = startCell / width;
+        int col = startCell % width;
+
+        if(startCell < 0 || startCell > width*height){
+            return Collections.emptyList();
+        }
+        /// UP
+        if (row > 0) result.add(startCell - width);
+        /// DOWN
+        if (row < height - 1) result.add(startCell + width);
+        /// LEFT
+        if (col > 0) result.add(startCell - 1);
+        /// RIGHT
+        if (col < width - 1) result.add(startCell + 1);
+        return  result;
     }
 }
