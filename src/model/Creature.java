@@ -21,11 +21,9 @@ public abstract class Creature extends Entity{
         this.pathToFood = new ArrayDeque<>();
     }
 
-    public void setMoveStrategy(MoveStrategy moveStrategy){}
-
-    public void setAttackStrategy(AttackStrategy attackStrategy){}
-
-    public void setEatStrategy(EatStrategy eatStrategy){}
-
     public void takeTurn(WorldMap worldMap){}
+
+    public void setPathToFood(ArrayDeque<Integer> pathToFood) {
+        this.pathToFood = pathToFood;
+    }
 }

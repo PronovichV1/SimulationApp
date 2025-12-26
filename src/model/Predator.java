@@ -27,5 +27,6 @@ public class Predator extends Creature{
 
     @Override
     public void takeTurn(WorldMap worldMap) {
+
     }
 }

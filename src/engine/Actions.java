@@ -18,5 +18,7 @@ public class Actions {
         initActions.addAllObjectsTo(worldMap);
         initActions.addAllCreatureTo(worldMap);
     }
-    public void turnActionOnAllCreatures(WorldMap worldMap){}
+    public void turnActionOnAllCreatures(WorldMap worldMap){
+        turnActions.checkPathToFood(worldMap);
+    }
 }
