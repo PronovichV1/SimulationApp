@@ -89,6 +89,7 @@ public class Simulation implements Runnable{
     public void run(){
         actions.initAllObjectsAndEntity(worldMap);
         while (running){
+            roundCount++;
             actions.turnActionOnAllCreatures(worldMap);
             sleep();
         }

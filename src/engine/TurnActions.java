@@ -28,8 +28,14 @@ public class TurnActions {
        worldMap.getWorldMap().entrySet().stream()
                .filter(e -> e.getValue() instanceof Predator)
                .forEach(e-> {
+                   int startCell = e.getKey();
                    Creature creature = (Creature) e.getValue();
-                   creature.setPathToFood(searchingStrategy.findPath(worldMap, e.getKey(), Herbivore.class));
+                   ArrayDeque<Integer> path = searchingStrategy.findPath(worldMap, e.getKey(), Herbivore.class);
+
+                   if (path.isEmpty()){
+                       path = buildFallBackPath(worldMap, startCell);
+                   }
+                   creature.setPathToFood(path);
                });
     }
 
@@ -39,9 +45,34 @@ public class TurnActions {
         worldMap.getWorldMap().entrySet().stream()
                 .filter(e -> e.getValue() instanceof Herbivore)
                 .forEach(e-> {
+                    int startCell = e.getKey();
                     Creature creature = (Creature) e.getValue();
-                    creature.setPathToFood(searchingStrategy.findPath(worldMap, e.getKey(), Grass.class));
+                    ArrayDeque<Integer> path = searchingStrategy.findPath(worldMap, e.getKey(), Grass.class);
+
+                    if (path.isEmpty()){
+                        path = buildFallBackPath(worldMap, startCell);
+                    }
+                    creature.setPathToFood(path);
                 });
+    }
+
+    private ArrayDeque<Integer> buildFallBackPath(WorldMap worldMap, int startCell) {
+        ArrayDeque<Integer> fallBack = new ArrayDeque<>();
+        fallBack.add(startCell);
+        Integer next = findAnyFreeNeighbor(worldMap, startCell);
+        if (next != null){
+            fallBack.add(next);
+        }
+        return fallBack;
+    }
+
+    private Integer findAnyFreeNeighbor(WorldMap worldMap, int startCell) {
+       List<Integer> listOfAllNeighbors = worldMap.getNeighbors(startCell);
+       for (Integer next: listOfAllNeighbors){
+           if (worldMap.getCell(next) != null) continue;
+           return next;
+       }
+       return null;
     }
 
     public void attackPray(WorldMap worldMap){}
