@@ -19,7 +19,21 @@ public class TurnActions {
         /// BFS implementation
         pathToFoodForAllHerbivores(worldMap);
         pathToFoodForAllPredators(worldMap);
+    }
 
+    public void makeMove(WorldMap worldMap) {
+        worldMap.getWorldMap().entrySet().stream()
+                .filter(e -> e.getValue() instanceof Herbivore)
+                .forEach(e -> {
+            Creature creature = (Creature) worldMap.getCell(e.getKey());
+            creature.takeTurn(worldMap);
+        });
+        worldMap.getWorldMap().entrySet().stream()
+                .filter(e -> e.getValue() instanceof Predator)
+                .forEach(e -> {
+            Creature creature = ((Creature) worldMap.getCell(e.getKey()));
+            creature.takeTurn(worldMap);
+        });
     }
 
     private void pathToFoodForAllPredators(WorldMap worldMap) {
@@ -75,7 +89,6 @@ public class TurnActions {
        return null;
     }
 
-    public void attackPray(WorldMap worldMap){}
-     public void eatGrass(WorldMap worldMap){}
-     public void makeMove(WorldMap worldMap){}
-}
+
+     }
+

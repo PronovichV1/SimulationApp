@@ -21,9 +21,18 @@ public abstract class Creature extends Entity{
         this.pathToFood = new ArrayDeque<>();
     }
 
-    public void takeTurn(WorldMap worldMap){}
+    public abstract void takeTurn(WorldMap worldMap);
 
     public void setPathToFood(ArrayDeque<Integer> pathToFood) {
         this.pathToFood = pathToFood;
     }
+
+    public ArrayDeque<Integer> getPathToFood() {
+        return pathToFood;
+    }
+
+    public int getSpeed() {
+        return speed;
+    }
+
 }

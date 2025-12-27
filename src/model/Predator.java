@@ -27,6 +27,8 @@ public class Predator extends Creature{
 
     @Override
     public void takeTurn(WorldMap worldMap) {
-
+        attackStrategy.attack(this, worldMap);
+        eatStrategy.eat(this, worldMap);
+        moveStrategy.move(this, worldMap);
     }
 }

@@ -16,5 +16,8 @@ public class Herbivore extends Creature{
     }
 
     @Override
-    public void takeTurn(WorldMap worldMap) {}
+    public void takeTurn(WorldMap worldMap) {
+        eatStrategy.eat(this, worldMap);
+        moveStrategy.move(this, worldMap);
+    }
 }
