@@ -20,8 +20,6 @@ public class Actions {
     }
     public void turnActionOnAllCreatures(WorldMap worldMap){
         turnActions.checkPathToFood(worldMap);
-        turnActions.attackPray(worldMap);
-        turnActions.eatGrass(worldMap);
         turnActions.makeMove(worldMap);
     }
 }

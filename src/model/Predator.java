@@ -31,4 +31,12 @@ public class Predator extends Creature{
         eatStrategy.eat(this, worldMap);
         moveStrategy.move(this, worldMap);
     }
+
+    public int getAttackRange() {
+        return attackRange;
+    }
+
+    public int getAttackPower() {
+        return attackPower;
+    }
 }
