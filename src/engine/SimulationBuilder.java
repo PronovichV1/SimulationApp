@@ -1,7 +1,7 @@
 package engine;
 
 import model.WorldMap;
-import ui.SimulationManager;
+
 
 public class SimulationBuilder {
     WorldMap worldMap;

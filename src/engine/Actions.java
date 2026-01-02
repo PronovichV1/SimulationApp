@@ -1,5 +1,6 @@
 package engine;
 
+import model.Creature;
 import model.WorldMap;
 
 public class Actions {
@@ -19,7 +20,14 @@ public class Actions {
         initActions.addAllCreatureTo(worldMap);
     }
     public void turnActionOnAllCreatures(WorldMap worldMap){
+        System.out.println("makeMove called");
         turnActions.checkPathToFood(worldMap);
         turnActions.makeMove(worldMap);
+
+        worldMap.getWorldMap().entrySet().stream()
+                .filter(e -> e.getValue() instanceof Creature)
+                .map(e -> (Creature) e.getValue())
+                .forEach(Creature::resetAction);
+
     }
 }

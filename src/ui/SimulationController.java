@@ -1,55 +1,98 @@
 package ui;
 
+
+import engine.Simulation;
+import engine.SimulationBuilder;
+import javafx.animation.Animation;
+import javafx.animation.KeyFrame;
+import javafx.animation.Timeline;
+import javafx.application.Platform;
 import javafx.fxml.FXML;
 import javafx.scene.layout.GridPane;
 import javafx.scene.layout.Pane;
+import javafx.util.Duration;
+import model.WorldMap;
 
 public class SimulationController {
 
-    private SimulationManager simulationManager = new SimulationManager();
-    private static final int TILE_SIZE = 30;
-    private int width;
-    private int height;
-
     @FXML
-    private GridPane grid;
+    private GridPane mapGrid;
+
+    private Timeline renderLoop;
+
+    private Simulation simulation;
+    private Thread simulationThread;
+
+    private volatile boolean running = false;
+
+
 
     @FXML
     public void initialize() {
-        width = simulationManager.getMapWidth();
-        height = simulationManager.getMapHeight();
-        buildGrid();
+        simulation = new SimulationBuilder()
+                .worldMap(new WorldMap(10,10))
+                .creatureSpeed(1)
+                .hitPoints(10)
+                .attackPower(2)
+                .attackRange(2)
+                .herbivoreSpawnQty(1)
+                .predatorSpawnQty(1)
+                .rockSpawnQty(5)
+                .treeSpawnQty(5)
+                .grassSpawnQty(10)
+                .build();
+
+        simulationThread = new Thread(simulation);
+        simulationThread.setDaemon(true);
+        simulationThread.start();
+
+        renderLoop = new Timeline(
+                new KeyFrame(Duration.millis(500), e -> renderGrid()));
+        renderLoop.setCycleCount(Animation.INDEFINITE);
+        renderLoop.play();
     }
 
+    private void renderGrid() {
+        WorldMap map = simulation.getWorldMap();
+        int height = map.getHeight();
+        int width = map.getWidth();
+        mapGrid.getChildren().clear();
 
-    private void buildGrid() {
-        /// Create UI Grid in Future
-        grid.getChildren().clear();
         for (int row = 0; row < height; row++) {
             for (int col = 0; col < width; col++) {
 
-                Pane cell = new Pane();
-                cell.setPrefSize(TILE_SIZE, TILE_SIZE);
+                CellType cellType = map.getCellType(row,col);
 
-                cell.setStyle(
-                        "-fx-border-color: black;" +
-                                "-fx-background-color: lightgray;"
-                );
-                grid.add(cell, col, row);
+                Pane cell = new Pane();
+                cell.setPrefSize(30, 30);
+
+                cell.setStyle("-fx-background-color: " + cellType.getColor());
+                mapGrid.add(cell, col, row);
             }
         }
+
     }
 
-    public void onStart() {
-        simulationManager.start();
-    }
 
+    @FXML
     public void onPause() {
-        simulationManager.pause();
+        simulation.pause();
     }
 
-    public void onReturn() {
-        simulationManager.stop();
-        SceneManager.switchToMain();
+    /*
+    Add fxml settings for it
+    @FXML
+    public void onResume() {
+        simulation.resume();
     }
+     */
+
+
+    @FXML
+    public void onExit() {
+        simulation.stop();
+        Platform.exit();
+    }
+
+
 }

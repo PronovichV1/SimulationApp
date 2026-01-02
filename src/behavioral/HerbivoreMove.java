@@ -30,5 +30,6 @@ public class HerbivoreMove implements MoveStrategy{
         if (startPosition != creature.getPathToFood().getFirst()){
             creature.spentAction();
         }
+
     }
 }

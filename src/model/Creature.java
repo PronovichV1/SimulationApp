@@ -59,4 +59,8 @@ public abstract class Creature extends Entity{
     public void heal(int amount) {
         hitPoints += amount;
     }
+
+    public void resetAction(){
+        canAct = true;
+    }
 }

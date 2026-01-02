@@ -1,7 +1,7 @@
 package engine;
 
 import model.WorldMap;
-import ui.SimulationManager;
+
 
 import static java.lang.Thread.sleep;
 
@@ -19,10 +19,10 @@ public class Simulation implements Runnable{
     private final int grassSpawnQty;
     private final Actions actions;
 
-    private final SimulationManager simulationManager;
 
     private int roundCount;
     private volatile boolean running = true;
+    private volatile boolean paused = false;
 
     Simulation(SimulationBuilder builder) {
         this.worldMap = builder.worldMap;
@@ -36,7 +36,7 @@ public class Simulation implements Runnable{
         this.treeSpawnQty = builder.treeSpawnQty;
         this.grassSpawnQty = builder.grassSpawnQty;
         actions = new Actions(this);
-        simulationManager = new SimulationManager();
+
         roundCount = 0;
 
     }
@@ -90,15 +90,21 @@ public class Simulation implements Runnable{
         actions.initAllObjectsAndEntity(worldMap);
         while (running){
             roundCount++;
+            System.out.println("ROUND " + roundCount);
             actions.turnActionOnAllCreatures(worldMap);
             sleep();
         }
     }
     public void pause(){
-
+        paused = true;
     }
-    public void exit(){
 
+    public void resume() {
+        paused = false;
+    }
+
+    public void stop(){
+        running = false;
     }
 
     public void sleep(){
@@ -108,6 +114,7 @@ public class Simulation implements Runnable{
             Thread.currentThread().interrupt();
         }
     }
+
 
 
 }

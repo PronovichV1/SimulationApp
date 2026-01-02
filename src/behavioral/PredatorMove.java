@@ -24,6 +24,7 @@ public class PredatorMove implements MoveStrategy{
             worldMap.getWorldMap().put(nextCell,creature);
             creature.getPathToFood().poll();
             currentPosition = nextCell;
+
         }
         if (startPosition != creature.getPathToFood().getFirst()){
             creature.spentAction();

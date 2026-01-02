@@ -22,18 +22,13 @@ public class TurnActions {
     }
 
     public void makeMove(WorldMap worldMap) {
-        worldMap.getWorldMap().entrySet().stream()
-                .filter(e -> e.getValue() instanceof Herbivore)
-                .forEach(e -> {
-            Creature creature = (Creature) worldMap.getCell(e.getKey());
-            creature.takeTurn(worldMap);
-        });
-        worldMap.getWorldMap().entrySet().stream()
-                .filter(e -> e.getValue() instanceof Predator)
-                .forEach(e -> {
-            Creature creature = ((Creature) worldMap.getCell(e.getKey()));
-            creature.takeTurn(worldMap);
-        });
+      List<Creature> creatureList =  worldMap.getWorldMap().entrySet().stream()
+                .filter(e -> e.getValue() instanceof Creature)
+                .map(e -> (Creature) e.getValue())
+              .toList();
+      for (Creature creature: creatureList){
+          creature.takeTurn(worldMap);
+      }
     }
 
     private void pathToFoodForAllPredators(WorldMap worldMap) {

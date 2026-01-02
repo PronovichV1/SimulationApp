@@ -1,5 +1,7 @@
 package model;
 
+import ui.CellType;
+
 import java.util.*;
 
 public class WorldMap {
@@ -22,11 +24,11 @@ public class WorldMap {
         }
     }
 
-    public HashMap<Integer, Entity> getWorldMap() {
-        return worldMap;
+    public synchronized HashMap<Integer, Entity> getWorldMap() {
+        return new HashMap<>(worldMap);
     }
 
-    public Entity getCell(int cell){
+    public synchronized Entity getCell(int cell){
         return worldMap.get(cell);
     }
 
@@ -61,5 +63,18 @@ public class WorldMap {
         /// RIGHT
         if (col < width - 1) result.add(startCell + 1);
         return  result;
+    }
+
+    public CellType getCellType(int row, int col) {
+        Entity entity = getCell(row * width + col);
+
+        if (entity == null) return CellType.EMPTY_CELL;
+        if (entity instanceof Predator) return CellType.PREDATOR;
+        if (entity instanceof Herbivore) return CellType.HERBIVORE;
+        if (entity instanceof Grass) return CellType.GRASS;
+        if (entity instanceof Rock) return CellType.ROCK;
+        if (entity instanceof Tree) return CellType.TREE;
+
+        return CellType.EMPTY_CELL;
     }
 }
