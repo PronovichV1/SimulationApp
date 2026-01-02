@@ -18,7 +18,7 @@ public class PredatorAttack implements AttackStrategy{
             if (nextCell == null) break;
             if (worldMap.getCell(nextCell) instanceof Herbivore){
                 int herbivoreHP = ((Herbivore) worldMap.getCell(nextCell)).getHitPoints() - attackPower;
-                if (herbivoreHP < 0){
+                if (herbivoreHP < 1){
                     herbivoreHP = 0;
                 }
                 ((Herbivore) worldMap.getCell(nextCell)).setHitPoints(herbivoreHP);

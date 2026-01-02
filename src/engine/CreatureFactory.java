@@ -1,9 +1,6 @@
 package engine;
 
-import behavioral.HerbivoreEat;
-import behavioral.HerbivoreMove;
-import behavioral.PredatorAttack;
-import behavioral.PredatorMove;
+import behavioral.*;
 import model.Creature;
 
 public class CreatureFactory {
