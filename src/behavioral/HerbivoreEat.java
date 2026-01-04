@@ -16,9 +16,8 @@ public class HerbivoreEat implements EatStrategy{
         for (int i = 0; i < moveRange; i++) {
 
             Integer nextCell = creature.getPathToFood().peek();
-
-            Entity target = worldMap.getCell(nextCell);
             if (nextCell == null) break;
+            Entity target = worldMap.getCell(nextCell);
             if (target instanceof Creature){
                 return;
             }
@@ -27,7 +26,7 @@ public class HerbivoreEat implements EatStrategy{
                 worldMap.getWorldMap().remove(currentPosition);
                 worldMap.getWorldMap().put(nextCell, creature);
 
-                creature.heal(2);
+                creature.heal(3);
                 creature.getPathToFood().poll();
                 creature.setCurrentPosition(nextCell);
 

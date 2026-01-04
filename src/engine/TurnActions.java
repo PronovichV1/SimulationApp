@@ -27,8 +27,12 @@ public class TurnActions {
               .toList();
 
       for (Creature creature: creatureList){
-
-              creature.takeTurn(worldMap);
+          System.out.println("Creature in start: " + creature.getCurrentPosition() + ":have HP " + creature.getHitPoints());
+            if (creature.getHitPoints() > 0){
+                creature.takeTurn(worldMap);
+                creature.setHitPoints(creature.getHitPoints() - 1);
+            }
+          System.out.println("Creature in END: " + creature.getCurrentPosition() + ":have HP " + creature.getHitPoints());
 
       }
     }

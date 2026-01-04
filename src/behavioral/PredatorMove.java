@@ -1,9 +1,6 @@
 package behavioral;
 
-import model.Creature;
-import model.Grass;
-import model.Herbivore;
-import model.WorldMap;
+import model.*;
 
 public class PredatorMove implements MoveStrategy{
     @Override
@@ -20,6 +17,7 @@ public class PredatorMove implements MoveStrategy{
         for (int i = 0; i < speed; i++) {
             Integer nextCell = creature.getPathToFood().poll();
             if (nextCell == null) break;
+            if (worldMap.getCell(nextCell) instanceof Predator) break;
             if (worldMap.getCell(nextCell) instanceof Herbivore) break;
             if (worldMap.getCell(nextCell) instanceof Grass) break;
 
