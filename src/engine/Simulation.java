@@ -89,9 +89,11 @@ public class Simulation implements Runnable{
     public void run(){
         actions.initAllObjectsAndEntity(worldMap);
         while (running){
-            roundCount++;
-            System.out.println("ROUND " + roundCount);
-            actions.turnActionOnAllCreatures(worldMap);
+            if (!paused) {
+                roundCount++;
+                System.out.println("ROUND " + roundCount);
+                actions.turnActionOnAllCreatures(worldMap);
+            }
             sleep();
         }
     }
@@ -109,7 +111,7 @@ public class Simulation implements Runnable{
 
     public void sleep(){
         try{
-            Thread.sleep(500);
+            Thread.sleep(1000);
         }catch (InterruptedException e){
             Thread.currentThread().interrupt();
         }

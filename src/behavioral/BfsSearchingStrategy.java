@@ -35,6 +35,7 @@ public class BfsSearchingStrategy implements SearchingStrategy{
                 }
                 queue.add(next);
             }
+
         }
         return new ArrayDeque<>();
     }
@@ -47,7 +48,7 @@ public class BfsSearchingStrategy implements SearchingStrategy{
             path.add(curent);
             curent = parentMap.get(curent);
         }
-        path.add(startCell);
+
         Collections.reverse(path);
         return new ArrayDeque<>(path);
     }

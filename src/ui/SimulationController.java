@@ -56,18 +56,24 @@ public class SimulationController {
         WorldMap map = simulation.getWorldMap();
         int height = map.getHeight();
         int width = map.getWidth();
-        mapGrid.getChildren().clear();
 
-        for (int row = 0; row < height; row++) {
-            for (int col = 0; col < width; col++) {
 
-                CellType cellType = map.getCellType(row,col);
+        if (mapGrid.getChildren().isEmpty()) {
+            for (int row = 0; row < height; row++) {
+                for (int col = 0; col < width; col++) {
+                    Pane cell = new Pane();
+                    cell.setPrefSize(30, 30);
+                    mapGrid.add(cell, col, row);
+                }
+            }
+        }
+        for (javafx.scene.Node node : mapGrid.getChildren()) {
+            Integer col = GridPane.getColumnIndex(node);
+            Integer row = GridPane.getRowIndex(node);
 
-                Pane cell = new Pane();
-                cell.setPrefSize(30, 30);
-
-                cell.setStyle("-fx-background-color: " + cellType.getColor());
-                mapGrid.add(cell, col, row);
+            if (col != null && row != null) {
+                CellType cellType = map.getCellType(row, col);
+                node.setStyle("-fx-background-color: " + cellType.getColor());
             }
         }
 
@@ -79,13 +85,6 @@ public class SimulationController {
         simulation.pause();
     }
 
-    /*
-    Add fxml settings for it
-    @FXML
-    public void onResume() {
-        simulation.resume();
-    }
-     */
 
 
     @FXML

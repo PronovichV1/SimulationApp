@@ -9,22 +9,16 @@ public class PredatorAttack implements AttackStrategy{
     @Override
     public void attack(Creature creature, WorldMap worldMap) {
         /// If Predator cannot act exit from fori
-        if (creature.getCanAct() == false) return;
+        if (!creature.getCanAct() || creature.getPathToFood().isEmpty()) return;
         int attackRange = ((Predator) creature).getAttackRange();
         int attackPower = ((Predator) creature).getAttackPower();
 
-        for (int i = 0; i < attackRange; i++) {
-            Integer nextCell = creature.getPathToFood().peek();
-            if (nextCell == null) break;
-            if (worldMap.getCell(nextCell) instanceof Herbivore){
-                int herbivoreHP = ((Herbivore) worldMap.getCell(nextCell)).getHitPoints() - attackPower;
-                if (herbivoreHP < 1){
-                    herbivoreHP = 0;
-                }
-                ((Herbivore) worldMap.getCell(nextCell)).setHitPoints(herbivoreHP);
-                creature.spentAction();
-                break;
-            }
+        Integer targetCell = creature.getPathToFood().peek();
+        if (targetCell != null && worldMap.getCell(targetCell) instanceof Herbivore herbivore) {
+
+            int newHP = Math.max(0, herbivore.getHitPoints() - attackPower);
+            herbivore.setHitPoints(newHP);
+            creature.spentAction();
         }
     }
 }

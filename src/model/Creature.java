@@ -9,17 +9,20 @@ import java.util.ArrayDeque;
 public abstract class Creature extends Entity{
     protected int speed;
     protected int hitPoints;
+    protected int currentPosition;
 
     protected ArrayDeque<Integer> pathToFood;
     protected MoveStrategy moveStrategy;
     protected AttackStrategy attackStrategy;
     protected EatStrategy eatStrategy;
     protected boolean canAct = true;
+    protected boolean state;
 
     public Creature(int speed, int hitPoints){
         this.speed = speed;
         this.hitPoints = hitPoints;
         this.pathToFood = new ArrayDeque<>();
+        state = true;
     }
 
     public abstract void takeTurn(WorldMap worldMap);
@@ -40,6 +43,22 @@ public abstract class Creature extends Entity{
         return hitPoints;
     }
 
+    public Integer getCurrentPosition() {
+        return currentPosition;
+    }
+
+    public void setCurrentPosition(int currentPosition) {
+        this.currentPosition = currentPosition;
+    }
+
+    public boolean isState() {
+        return state;
+    }
+
+    public void setState(boolean state) {
+        this.state = state;
+    }
+
     public void setHitPoints(int hitPoints) {
         this.hitPoints = hitPoints;
     }
@@ -48,9 +67,6 @@ public abstract class Creature extends Entity{
         return canAct;
     }
 
-    public void setCanAct(boolean canAct) {
-        this.canAct = canAct;
-    }
 
     public void spentAction() {
         canAct = false;
@@ -63,4 +79,6 @@ public abstract class Creature extends Entity{
     public void resetAction(){
         canAct = true;
     }
+
+
 }

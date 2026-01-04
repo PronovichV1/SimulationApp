@@ -53,13 +53,20 @@ public class InitActions {
     private void addPredatorToMap(WorldMap worldMap, int  predatorSpawnQty) {
         CreatureFactory creatureFactory = new CreatureFactory();
         List<Integer> indexesForPredator = Utils.getRandomListOfIndexesForEntities(worldMap.getWorldMap(),predatorSpawnQty);
-        indexesForPredator.stream().forEach(e -> worldMap.setEntity(e, creatureFactory.createPredator(simulation))); /// need to add CreatureFactory
+        indexesForPredator.stream().forEach((e) -> {
+            worldMap.setEntity(e, creatureFactory.createPredator(simulation));
+            ((Creature) worldMap.getCell(e)).setCurrentPosition(e);
+        });
     }
 
     private void addHerbivoreToMap(WorldMap worldMap, int  herbivoreSpawnQty) {
         CreatureFactory creatureFactory = new CreatureFactory();
-        List<Integer> indexesForPredator = Utils.getRandomListOfIndexesForEntities(worldMap.getWorldMap(),herbivoreSpawnQty);
-        indexesForPredator.stream().forEach(e -> worldMap.setEntity(e, creatureFactory.createHerbivore(simulation))); /// need to add CreatureFactory
+        List<Integer> indexesForHerbivore = Utils.getRandomListOfIndexesForEntities(worldMap.getWorldMap(),herbivoreSpawnQty);
+        indexesForHerbivore.stream().forEach((e) -> {
+            worldMap.setEntity(e, creatureFactory.createHerbivore(simulation));
+            ((Creature) worldMap.getCell(e)).setCurrentPosition(e);
+        });
+
     }
 
 

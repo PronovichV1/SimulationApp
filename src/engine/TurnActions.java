@@ -16,7 +16,6 @@ public class TurnActions {
     }
 
     public void checkPathToFood(WorldMap worldMap){
-        /// BFS implementation
         pathToFoodForAllHerbivores(worldMap);
         pathToFoodForAllPredators(worldMap);
     }
@@ -45,6 +44,9 @@ public class TurnActions {
                        path = buildFallBackPath(worldMap, startCell);
                    }
                    creature.setPathToFood(path);
+
+                   System.out.println("Path for creature: " + creature.getCurrentPosition());
+                   path.stream().forEach(System.out::println);
                });
     }
 
@@ -62,12 +64,13 @@ public class TurnActions {
                         path = buildFallBackPath(worldMap, startCell);
                     }
                     creature.setPathToFood(path);
+                    System.out.println("Path for creature: " + creature.getCurrentPosition());
+                    path.stream().forEach(System.out::println);
                 });
     }
 
     private ArrayDeque<Integer> buildFallBackPath(WorldMap worldMap, int startCell) {
         ArrayDeque<Integer> fallBack = new ArrayDeque<>();
-        fallBack.add(startCell);
         Integer next = findAnyFreeNeighbor(worldMap, startCell);
         if (next != null){
             fallBack.add(next);
@@ -83,7 +86,6 @@ public class TurnActions {
        }
        return null;
     }
-
 
      }
 

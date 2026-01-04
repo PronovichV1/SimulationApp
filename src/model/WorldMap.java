@@ -25,7 +25,7 @@ public class WorldMap {
     }
 
     public synchronized HashMap<Integer, Entity> getWorldMap() {
-        return new HashMap<>(worldMap);
+        return this.worldMap;
     }
 
     public synchronized Entity getCell(int cell){
@@ -66,7 +66,8 @@ public class WorldMap {
     }
 
     public CellType getCellType(int row, int col) {
-        Entity entity = getCell(row * width + col);
+        int index = (row * this.width) + col;
+        Entity entity = worldMap.get(index);
 
         if (entity == null) return CellType.EMPTY_CELL;
         if (entity instanceof Predator) return CellType.PREDATOR;
