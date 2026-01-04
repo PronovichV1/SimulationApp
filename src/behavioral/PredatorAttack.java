@@ -2,22 +2,37 @@ package behavioral;
 
 import model.*;
 
-public class PredatorAttack implements AttackStrategy{
+import java.util.ArrayList;
+import java.util.List;
+
+public class PredatorAttack implements AttackStrategy {
     @Override
     public void attack(Creature creature, WorldMap worldMap) {
-        /// If Predator cannot act exit from fori
         if (!creature.getCanAct() || creature.getPathToFood().isEmpty()) return;
 
+        int attackRange = ((Predator) creature).getAttackRange();
+        int attackPower = ((Predator) creature).getAttackPower();
 
-        Integer targetCell = creature.getPathToFood().peek();
-        Entity target = worldMap.getCell(targetCell);
+        List<Integer> pathList = new ArrayList<>(creature.getPathToFood());
 
-        if (target instanceof Herbivore herbivore && herbivore.getHitPoints() > 0) {
-            int attackPower = ((Predator) creature).getAttackPower();
-            herbivore.setHitPoints(Math.max(0, herbivore.getHitPoints() - attackPower));
+        int lookDistance = Math.min(attackRange, pathList.size());
 
-            System.out.println("⚔️ Attacked! Herbivore HP now: " + herbivore.getHitPoints());
-            creature.spentAction();
+        for (int i = 0; i < lookDistance; i++) {
+            Integer targetCell = pathList.get(i);
+            Entity target = worldMap.getCell(targetCell);
+
+            if (target instanceof Rock || target instanceof Tree) {
+                break;
+            }
+
+            if (target instanceof Herbivore herbivore) {
+                if (herbivore.getHitPoints() > 0) {
+                    int newHP = Math.max(0, herbivore.getHitPoints() - attackPower);
+                    herbivore.setHitPoints(newHP);
+                    creature.spentAction();
+                    return;
+                }
+            }
         }
     }
 }
