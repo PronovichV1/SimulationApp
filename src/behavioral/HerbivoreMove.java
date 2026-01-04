@@ -19,6 +19,7 @@ public class HerbivoreMove implements MoveStrategy{
             Integer nextCell = creature.getPathToFood().poll();
             if (nextCell == null) break;
             if (worldMap.getCell(nextCell) instanceof Predator) break;
+            if (worldMap.getCell(nextCell) instanceof Herbivore) break;
             if (worldMap.getCell(nextCell) instanceof Grass) break;
 
 

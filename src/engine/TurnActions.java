@@ -25,8 +25,11 @@ public class TurnActions {
                 .filter(e -> e.getValue() instanceof Creature)
                 .map(e -> (Creature) e.getValue())
               .toList();
+
       for (Creature creature: creatureList){
-          creature.takeTurn(worldMap);
+
+              creature.takeTurn(worldMap);
+
       }
     }
 
