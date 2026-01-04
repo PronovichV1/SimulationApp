@@ -24,16 +24,18 @@ public class TurnActions {
       List<Creature> creatureList =  worldMap.getWorldMap().entrySet().stream()
                 .filter(e -> e.getValue() instanceof Creature)
                 .map(e -> (Creature) e.getValue())
+              .sorted((c1, c2) -> {
+                  if(c1 instanceof Herbivore && c2 instanceof Predator) return -1;
+                  if (c1 instanceof Predator && c2 instanceof Herbivore) return 1;
+                  return 0;
+              })
               .toList();
 
       for (Creature creature: creatureList){
-          System.out.println("Creature in start: " + creature.getCurrentPosition() + ":have HP " + creature.getHitPoints());
             if (creature.getHitPoints() > 0){
                 creature.takeTurn(worldMap);
                 creature.setHitPoints(creature.getHitPoints() - 1);
             }
-          System.out.println("Creature in END: " + creature.getCurrentPosition() + ":have HP " + creature.getHitPoints());
-
       }
     }
 
