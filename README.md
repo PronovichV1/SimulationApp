@@ -6,20 +6,24 @@ In addition to creatures, the world contains resources (grass), which herbivores
 The 2D world is represented as an N×M matrix, where each creature or object fully occupies a single cell. 
 The presence of multiple objects or creatures within the same cell is not permitted.
 
-Мир создается по заранее введенным настройкам.
-Механика голода:
-Каждое существо имеет здоровье которое уменьшается после каждого действия.
-Если здоровье существа опускается до 0 существо погибает.
+The world is created based on predefined settings entered in _src\ui\SimulationController.java.
 
-Механика декомпозиции:
-Если в течении двух ходов ничего не происходит с существом оно превращается в траву.
+A separate UI window for entering simulation settings is **planned**.
 
-Механика добавление существ:
-Если существа определенного типа остается меньше двух то 3 существа такого же типа добавляются на карту.
+## Simulation Mechanics
 
-Механика добавление травы:
-Если травы на карте осталось меньше 2ух, на карту в рандомные места добавляется 4 куста
+**Hunger mechanic:**
+- Each creature has health, which decreases after every action.
+- If a creature’s health drops to 0, the creature dies.
 
+**Decomposition mechanic:**
+- If nothing happens to a creature for two turns, it turns into grass.
+
+**Creature addition mechanic:**
+- If fewer than two creatures of a specific type remain, three creatures of the same type are added to the map.
+
+**Grass addition mechanic:**
+- If fewer than two grass patches remain on the map, four grass bushes are added at random locations.
 
 
 ## Tech Stack
@@ -28,7 +32,8 @@ The presence of multiple objects or creatures within the same cell is not permit
 
 ## How to run
 1. Clone repo
-2. Run Main.java
+2. Configure simulation settings in src\ui\SimulationController.java -> initialize() method. 
+3. Run Main.java
 
 ## Status
-In progress~~~~
+In progress
