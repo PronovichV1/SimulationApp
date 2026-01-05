@@ -10,7 +10,6 @@ import java.util.List;
 public class TurnActions {
     private final Simulation simulation;
     private final BfsSearchingStrategy searchingStrategy = new BfsSearchingStrategy();
-
     public TurnActions(Simulation simulation) {
         this.simulation = simulation;
     }
@@ -21,24 +20,24 @@ public class TurnActions {
     }
 
     public void makeMove(WorldMap worldMap) {
-      List<Creature> creatureList =  worldMap.getWorldMap().entrySet().stream()
-                .filter(e -> e.getValue() instanceof Creature)
-                .map(e -> (Creature) e.getValue())
-              .sorted((c1, c2) -> {
-                  if(c1 instanceof Herbivore && c2 instanceof Predator) return -1;
-                  if (c1 instanceof Predator && c2 instanceof Herbivore) return 1;
-                  return 0;
-              })
-              .toList();
 
-      for (Creature creature: creatureList){
+        List<Creature> creatureList = worldMap.getAllCreaturesFromTheMap();
+        for (Creature creature: creatureList){
+          /// If the creature alive, take a turn.
             if (creature.getHitPoints() > 0){
                 creature.takeTurn(worldMap);
                 creature.setHitPoints(creature.getHitPoints() - 1);
             }
+            /// if creature was dead two rounds, make the creature into a grass
+                if (creature.getHitPoints() < 1){
+                    creature.setDeadTime(creature.getDeadTime() + 1);
+                    if (creature.canDecomposite()){
+                        int currentPosition = creature.getCurrentPosition();
+                        worldMap.getWorldMap().put(currentPosition, new Grass());
+                    }
+            }
       }
     }
-
     private void pathToFoodForAllPredators(WorldMap worldMap) {
         /// Searching a map and find all Predators and collect them into List.
         /// Iterating list and goes through all  Predators and call for each of them BFS.

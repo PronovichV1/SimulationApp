@@ -78,4 +78,17 @@ public class WorldMap {
 
         return CellType.EMPTY_CELL;
     }
+
+    public List<Creature> getAllCreaturesFromTheMap() {
+        List<Creature> creatureList = worldMap.entrySet().stream()
+                .filter(e -> e.getValue() instanceof Creature)
+                .map(e -> (Creature) e.getValue())
+                .sorted((c1, c2) -> {
+                    if(c1 instanceof Herbivore && c2 instanceof Predator) return -1;
+                    if (c1 instanceof Predator && c2 instanceof Herbivore) return 1;
+                    return 0;
+                })
+                .toList();
+        return creatureList;
+    }
 }

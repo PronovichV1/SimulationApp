@@ -16,13 +16,12 @@ public abstract class Creature extends Entity{
     protected AttackStrategy attackStrategy;
     protected EatStrategy eatStrategy;
     protected boolean canAct = true;
-    protected boolean state;
+    protected int deadTime;
 
     public Creature(int speed, int hitPoints){
         this.speed = speed;
         this.hitPoints = hitPoints;
         this.pathToFood = new ArrayDeque<>();
-        state = true;
     }
 
     public abstract void takeTurn(WorldMap worldMap);
@@ -51,13 +50,6 @@ public abstract class Creature extends Entity{
         this.currentPosition = currentPosition;
     }
 
-    public boolean isState() {
-        return state;
-    }
-
-    public void setState(boolean state) {
-        this.state = state;
-    }
 
     public void setHitPoints(int hitPoints) {
         this.hitPoints = hitPoints;
@@ -80,5 +72,15 @@ public abstract class Creature extends Entity{
         canAct = true;
     }
 
+    public void setDeadTime(int deadTime) {
+        this.deadTime = deadTime;
+    }
 
+    public boolean canDecomposite() {
+        return deadTime > 2;
+    }
+
+    public int getDeadTime() {
+        return deadTime;
+    }
 }
