@@ -79,6 +79,10 @@ public class SimulationController {
 
     }
 
+    @FXML
+    public void onStart() {
+        simulation.resume();
+    }
 
     @FXML
     public void onPause() {

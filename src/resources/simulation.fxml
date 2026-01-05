@@ -24,6 +24,7 @@
             </padding>
 
             <Button text="Pause" onAction="#onPause"/>
+            <Button text="Start" onAction="#onStart"/>
             <Button text="Exit" onAction="#onExit"/>
         </HBox>
     </bottom>
