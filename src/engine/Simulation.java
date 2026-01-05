@@ -91,7 +91,15 @@ public class Simulation implements Runnable{
         while (running){
             if (!paused) {
                 roundCount++;
-                System.out.println("ROUND " + roundCount);
+                /// If the herbivore qty lower than expected, add creatures to the map.
+                if (!(worldMap.isAccurateHerbivoreQty())){
+                    actions.getInitActions().addHerbivoreToMap(worldMap, 3);
+                }
+                /// If the predator qty lower than expected, add creatures to the map.
+                if (!(worldMap.isAccuratePredatorQty())){
+                    actions.getInitActions().addPredatorToMap(worldMap, 3);
+                }
+                /// All creatures take their move.
                 actions.turnActionOnAllCreatures(worldMap);
             }
             sleep();
@@ -116,7 +124,4 @@ public class Simulation implements Runnable{
             Thread.currentThread().interrupt();
         }
     }
-
-
-
 }

@@ -91,4 +91,14 @@ public class WorldMap {
                 .toList();
         return creatureList;
     }
+
+    public boolean isAccurateHerbivoreQty() {
+       int herbivoreCount = (int) worldMap.entrySet().stream().filter(c -> c.getValue() instanceof Herbivore).count();
+       return herbivoreCount > 2;
+    }
+
+    public boolean isAccuratePredatorQty() {
+        int predatorCount = (int) worldMap.entrySet().stream().filter(c -> c.getValue() instanceof Predator).count();
+        return predatorCount > 2;
+    }
 }

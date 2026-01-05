@@ -23,7 +23,6 @@ public class InitActions {
         predatorSpawnQty = simulation.getPredatorSpawnQty();
     }
     public void addAllObjectsTo(WorldMap worldMap) {
-        /// Add random bath of qty
         addGrassToMap(worldMap, grassSpawnQty);
         addTreeToMap(worldMap, treesSpawnQty);
         addRockToMap(worldMap, rockSpawnQty);
@@ -50,7 +49,7 @@ public class InitActions {
         addPredatorToMap(worldMap, predatorSpawnQty);
     }
 
-    private void addPredatorToMap(WorldMap worldMap, int  predatorSpawnQty) {
+    public void addPredatorToMap(WorldMap worldMap, int  predatorSpawnQty) {
         CreatureFactory creatureFactory = new CreatureFactory();
         List<Integer> indexesForPredator = Utils.getRandomListOfIndexesForEntities(worldMap.getWorldMap(),predatorSpawnQty);
         indexesForPredator.stream().forEach((e) -> {
@@ -59,7 +58,7 @@ public class InitActions {
         });
     }
 
-    private void addHerbivoreToMap(WorldMap worldMap, int  herbivoreSpawnQty) {
+    public void addHerbivoreToMap(WorldMap worldMap, int  herbivoreSpawnQty) {
         CreatureFactory creatureFactory = new CreatureFactory();
         List<Integer> indexesForHerbivore = Utils.getRandomListOfIndexesForEntities(worldMap.getWorldMap(),herbivoreSpawnQty);
         indexesForHerbivore.stream().forEach((e) -> {
