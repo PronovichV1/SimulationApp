@@ -91,13 +91,19 @@ public class Simulation implements Runnable{
         while (running){
             if (!paused) {
                 roundCount++;
+
+
                 /// If the herbivore qty lower than expected, add creatures to the map.
                 if (!(worldMap.isAccurateHerbivoreQty())){
-                    actions.getInitActions().addHerbivoreToMap(worldMap, 3);
+                    actions.getInitActions().addHerbivoreToMap(worldMap, predatorSpawnQty);
                 }
                 /// If the predator qty lower than expected, add creatures to the map.
                 if (!(worldMap.isAccuratePredatorQty())){
-                    actions.getInitActions().addPredatorToMap(worldMap, 3);
+                    actions.getInitActions().addPredatorToMap(worldMap, herbivoreSpawnQty);
+                }
+                /// If the Grass qty lower than expected, add creatures to the map.
+                if (!(worldMap.isAccurateGrassQty())){
+                    actions.getInitActions().addGrassToMap(worldMap, predatorSpawnQty);
                 }
                 /// All creatures take their move.
                 actions.turnActionOnAllCreatures(worldMap);

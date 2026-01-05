@@ -40,7 +40,7 @@ public class TurnActions {
     }
     private void pathToFoodForAllPredators(WorldMap worldMap) {
         /// Searching a map and find all Predators and collect them into List.
-        /// Iterating list and goes through all  Predators and call for each of them BFS.
+        /// Iterating list and goes through all Predators and call on each of them searching algorithm.
        worldMap.getWorldMap().entrySet().stream()
                .filter(e -> e.getValue() instanceof Predator)
                .forEach(e-> {
@@ -52,15 +52,12 @@ public class TurnActions {
                        path = buildFallBackPath(worldMap, startCell);
                    }
                    creature.setPathToFood(path);
-
-                   System.out.println("Path for creature: " + creature.getCurrentPosition());
-                   path.stream().forEach(System.out::println);
                });
     }
 
     private void pathToFoodForAllHerbivores(WorldMap worldMap) {
-        /// Searching a map and find all Grass, collect it into a List.
-        /// Iterating through a list and goes through all Herbivores. For each Herbivore we call BFS.
+        /// Searching map and find all Grass, collect it into a List.
+        /// Iterating through list and goes through all Herbivores. For each Herbivore we call BFS.
         worldMap.getWorldMap().entrySet().stream()
                 .filter(e -> e.getValue() instanceof Herbivore)
                 .forEach(e-> {
@@ -72,8 +69,6 @@ public class TurnActions {
                         path = buildFallBackPath(worldMap, startCell);
                     }
                     creature.setPathToFood(path);
-                    System.out.println("Path for creature: " + creature.getCurrentPosition());
-                    path.stream().forEach(System.out::println);
                 });
     }
 

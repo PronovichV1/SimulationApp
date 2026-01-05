@@ -6,7 +6,7 @@ import model.*;
 public class HerbivoreMove implements MoveStrategy{
     @Override
     public void move(Creature creature, WorldMap worldMap) {
-        /// If the creature cannot act or path to food is empty we will exit from this method.
+        /// If the creature cannot act or path to food is empty exit from this method.
         if (!creature.getCanAct() || creature.getPathToFood().isEmpty()) return;
 
 

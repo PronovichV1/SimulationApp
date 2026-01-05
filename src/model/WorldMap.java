@@ -101,4 +101,9 @@ public class WorldMap {
         int predatorCount = (int) worldMap.entrySet().stream().filter(c -> c.getValue() instanceof Predator).count();
         return predatorCount > 2;
     }
+
+    public boolean isAccurateGrassQty() {
+        int grassCount = (int) worldMap.entrySet().stream().filter(c -> c.getValue() instanceof Grass).count();
+        return grassCount > 2;
+    }
 }

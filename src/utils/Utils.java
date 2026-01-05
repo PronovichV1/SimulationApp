@@ -7,7 +7,7 @@ import java.util.*;
 public class Utils {
 
     public static List<Integer> getRandomListOfIndexesForEntities(HashMap<Integer, Entity> map, int populationQty){
-        /// checking the woldMap on how many empty indexes we have and collect them to ArrayList
+        /// checking the woldMap on how many empty indexes we have and collect them into ArrayList
         ArrayList<Integer> result = new ArrayList<>(
                 map.entrySet().stream()
                         .filter(e -> e.getValue() == null)
